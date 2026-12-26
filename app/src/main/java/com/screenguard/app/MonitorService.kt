@@ -1,12 +1,12 @@
 package com.screenguard.app
 
 import android.app.*
-import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 
 class MonitorService : Service() {
@@ -17,7 +17,10 @@ class MonitorService : Service() {
     private val checkTask = object : Runnable {
         override fun run() {
             val now = SystemClock.elapsedRealtime()
-            if (lastCheck != 0L) accumulatedMs += (now - lastCheck)
+            val power = getSystemService(Context.POWER_SERVICE) as PowerManager
+            if (lastCheck != 0L && power.isInteractive) {
+                accumulatedMs += (now - lastCheck)
+            }
             lastCheck = now
             if (accumulatedMs >= 30 * 60 * 1000L && now - lastWarningMs >= 30 * 60 * 1000L) {
                 ScreenAlerts.show(this@MonitorService, "Screen-time reminder", "You have been using your phone. Take a 5-minute break.")
