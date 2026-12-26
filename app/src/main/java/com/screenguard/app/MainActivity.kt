@@ -5,6 +5,7 @@ import android.app.AppOpsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.content.res.ColorStateList
 import android.graphics.Canvas
 import android.graphics.Color
@@ -230,6 +231,22 @@ class MainActivity : Activity() {
         })
         root.addView(infoCard("⏱️", "Take a tiny break", "A gentle reminder after 30 minutes of continuous screen-on time.", intArrayOf(Color.rgb(37, 70, 116), Color.rgb(36, 56, 91))))
         root.addView(infoCard("🌙", "Wind down at night", "Your daily reminder is set for 9:30 PM. Give your eyes a rest.", intArrayOf(Color.rgb(77, 56, 113), Color.rgb(47, 48, 91))))
+
+        val privacyPolicy = TextView(this).apply {
+            text = "🔒  PRIVACY POLICY"
+            textSize = 12f
+            letterSpacing = .08f
+            gravity = Gravity.CENTER
+            setTextColor(cyan)
+            setPadding(dp(16), dp(15), dp(16), dp(15))
+            isClickable = true
+            isFocusable = true
+            setOnClickListener {
+                val policyUrl = "https://aswini101014.github.io/ScreenGuard-Android/privacy-policy.html"
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(policyUrl)))
+            }
+        }
+        root.addView(privacyPolicy)
 
         val footer = TextView(this).apply {
             text = "YOUR WELLBEING. YOUR CONTROL. 💙"
