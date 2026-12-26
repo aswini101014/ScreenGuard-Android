@@ -9,6 +9,8 @@
     <application
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="ScreenGuard"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
@@ -24,6 +26,6 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="User-initiated digital wellbeing screen-time monitoring" />
         </service>
-        <receiver android:name=".NightReminderReceiver" android:exported="false" />
+        <receiver android:name=".NightReminderReceiver" android:exported="false"/>
     </application>
 </manifest>
