@@ -250,8 +250,8 @@ class MainActivity : Activity() {
         subtitle: String,
         colors: IntArray,
         wide: Boolean,
-        action: () -> Unit,
-        params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(-1, dp(82))
+        params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(-1, dp(82)),
+        action: () -> Unit
     ): View {
         val tile = LinearLayout(this).apply {
             orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
